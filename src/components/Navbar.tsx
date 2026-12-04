@@ -41,11 +41,19 @@ const SunIcon = () => (
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [isDark, toggleDark] = useDarkMode();
   const activeSection = useScrollSpy(SECTION_IDS);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(y / max, 1) : 0);
+    };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -71,16 +79,24 @@ export const Navbar: React.FC = () => {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 pt-3 sm:pt-4"
       >
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-[var(--color-border)]/40 overflow-hidden">
+          <motion.div
+            className="h-full bg-[var(--color-accent)] origin-left"
+            style={{ scaleX: progress }}
+          />
+        </div>
+
         <div
-          className={`mx-auto max-w-6xl rounded-2xl sm:rounded-full border transition-all duration-500 ${
+          className={`relative mx-auto max-w-6xl rounded-2xl sm:rounded-full border transition-all duration-500 ${
             scrolled
-              ? 'border-[var(--color-border)] bg-[var(--color-bg)]/75 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.12)]'
-              : 'border-[var(--color-border)]/60 bg-[var(--color-bg)]/45 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.04)]'
+              ? 'border-[var(--color-border)] bg-[var(--color-bg)]/80 backdrop-blur-2xl shadow-[0_16px_50px_rgba(0,0,0,0.14)] scale-[0.99]'
+              : 'border-[var(--color-border)]/60 bg-[var(--color-bg)]/50 backdrop-blur-xl shadow-[0_10px_36px_rgba(0,0,0,0.05)]'
           }`}
         >
-          <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-accent)]/50 to-transparent opacity-70 pointer-events-none rounded-full" />
+          <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-accent)]/60 to-transparent pointer-events-none" />
+          <div className="absolute -inset-px rounded-2xl sm:rounded-full bg-gradient-to-r from-[var(--color-accent)]/10 via-transparent to-[var(--color-accent)]/10 pointer-events-none" />
 
-          <nav className="flex items-center justify-between gap-3 h-[64px] px-3 sm:px-4 lg:px-5">
+          <nav className="relative flex items-center justify-between gap-3 h-[64px] px-3 sm:px-4 lg:px-5">
             <button
               onClick={() => {
                 playClickSound();
@@ -89,8 +105,9 @@ export const Navbar: React.FC = () => {
               className="flex items-center gap-2.5 group shrink-0"
               aria-label="Go to top"
             >
-              <div className="relative w-9 h-9 rounded-full bg-[var(--color-accent)] flex items-center justify-center shadow-[0_6px_18px_rgba(232,164,53,0.35)] group-hover:scale-105 transition-transform duration-300">
+              <div className="relative w-9 h-9 rounded-full bg-[var(--color-accent)] flex items-center justify-center shadow-[0_6px_18px_rgba(232,164,53,0.4)] group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                 <span className="font-display font-bold text-charcoal-900 text-sm leading-none">R</span>
+                <span className="absolute -right-0.5 -top-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[var(--color-bg)]" />
               </div>
               <div className="hidden sm:block text-left leading-none">
                 <span className="font-display font-bold text-[var(--color-text)] text-[17px] tracking-tight">
@@ -157,10 +174,13 @@ export const Navbar: React.FC = () => {
 
               <button
                 onClick={() => handleNav('contact')}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[var(--color-text)] text-[var(--color-bg)] text-xs font-body font-semibold px-4 py-2.5 hover:bg-[var(--color-accent)] hover:text-charcoal-900 transition-colors duration-200"
+                className="group/hire hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[var(--color-text)] text-[var(--color-bg)] text-xs font-body font-semibold px-4 py-2.5 hover:bg-[var(--color-accent)] hover:text-charcoal-900 transition-all duration-200 hover:shadow-[0_8px_24px_rgba(232,164,53,0.35)]"
               >
                 Hire Me
-                <RiArrowRightUpLine size={14} />
+                <RiArrowRightUpLine
+                  size={14}
+                  className="transition-transform duration-200 group-hover/hire:translate-x-0.5 group-hover/hire:-translate-y-0.5"
+                />
               </button>
 
               <button
