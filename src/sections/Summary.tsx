@@ -36,6 +36,62 @@ const PILLARS = [
   },
 ];
 
+/** Soft arch arrow — points right, optional upward bow */
+const CurveArrow: React.FC<{ lit?: boolean; delay?: number; bow?: 'up' | 'down' }> = ({
+  lit = false,
+  delay = 0,
+  bow = 'up',
+}) => {
+  const path = bow === 'up' ? 'M6 34 C 36 4, 84 4, 114 28' : 'M6 10 C 36 40, 84 40, 114 14';
+  const tip =
+    bow === 'up'
+      ? { line: 'M102 18 L114 28 L100 32', cx: 114, cy: 28 }
+      : { line: 'M102 24 L114 14 L100 10', cx: 114, cy: 14 };
+
+  return (
+    <svg
+      viewBox="0 0 120 44"
+      className={`w-full h-10 overflow-visible transition-colors duration-300 ${
+        lit ? 'text-[var(--color-accent)]' : 'text-[var(--color-accent)]/35'
+      }`}
+      fill="none"
+      aria-hidden
+    >
+      <motion.path
+        d={path}
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        whileInView={{ pathLength: 1, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.path
+        d={tip.line}
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: delay + 0.45, duration: 0.25 }}
+      />
+      <motion.circle
+        cx={tip.cx}
+        cy={tip.cy}
+        r="2.25"
+        fill="currentColor"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: delay + 0.5, type: 'spring', stiffness: 260, damping: 16 }}
+      />
+    </svg>
+  );
+};
+
 export const Summary: React.FC = () => {
   const [active, setActive] = useState(1);
 
@@ -105,159 +161,127 @@ export const Summary: React.FC = () => {
 
         {/* Advanced stage */}
         <div className="relative">
-          {/* Step rail — sits above cards, not cutting through them */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="hidden sm:grid grid-cols-3 mb-5 px-2"
-          >
-            {PILLARS.map((pillar, i) => (
-              <div key={`step-${pillar.label}`} className="relative flex items-center justify-center">
-                {i < PILLARS.length - 1 && (
-                  <div className="absolute left-1/2 right-[-50%] top-1/2 -translate-y-1/2 h-[2px] pointer-events-none">
-                    <div className="h-full w-full rounded-full bg-[var(--color-border)]" />
-                    <motion.div
-                      className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-light)]"
-                      initial={{ width: '0%' }}
-                      animate={{ width: active > i ? '100%' : active === i ? '55%' : '0%' }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full border text-[11px] font-body font-semibold transition-all outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
-                    active === i
-                      ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-charcoal-900 shadow-[0_8px_20px_rgba(232,164,53,0.35)] scale-110'
-                      : active > i
-                        ? 'border-[var(--color-accent)]/50 bg-[var(--color-accent)]/15 text-[var(--color-accent)]'
-                        : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-muted)]'
-                  }`}
-                  aria-label={`Show ${pillar.label}`}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </button>
-              </div>
-            ))}
-          </motion.div>
-
-          <div className="relative grid sm:grid-cols-3 gap-4 sm:gap-5">
+          <div className="relative grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto_1fr] gap-4 sm:gap-2 lg:gap-3 items-stretch">
             {PILLARS.map((pillar, i) => {
               const Icon = pillar.icon;
               const isActive = active === i;
 
               return (
-                <motion.button
-                  key={pillar.label}
-                  type="button"
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.55, delay: 0.12 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ y: -6 }}
-                  className={`group relative text-left rounded-[1.5rem] border p-6 sm:p-7 overflow-hidden transition-shadow duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
-                    isActive
-                      ? 'border-[var(--color-accent)]/45 bg-[var(--color-bg)] shadow-[0_28px_60px_rgba(232,164,53,0.14)]'
-                      : 'border-[var(--color-border)] bg-[var(--color-surface)]/75 shadow-[0_16px_40px_rgba(0,0,0,0.04)]'
-                  }`}
-                >
-                  {/* Active glow wash */}
-                  <AnimatePresence>
-                    {isActive && (
-                      <motion.div
-                        key="glow"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="absolute inset-0 pointer-events-none bg-gradient-to-br from-[var(--color-accent)]/[0.12] via-transparent to-[var(--color-accent-light)]/[0.06]"
-                      />
-                    )}
-                  </AnimatePresence>
-
-                  {/* Top accent bar when active */}
-                  <motion.div
-                    className="absolute top-0 left-6 right-6 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent"
-                    initial={false}
-                    animate={{ opacity: isActive ? 1 : 0, scaleX: isActive ? 1 : 0.6 }}
-                    transition={{ duration: 0.35 }}
-                  />
-
-                  <div className="relative flex items-start justify-between mb-7">
-                    <motion.div
-                      animate={isActive ? { scale: 1.05, rotate: -6 } : { scale: 1, rotate: 0 }}
-                      transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center border ${
-                        isActive
-                          ? 'bg-[var(--color-accent)] text-charcoal-900 border-[var(--color-accent)] shadow-[0_10px_24px_rgba(232,164,53,0.35)]'
-                          : 'bg-[var(--color-accent)]/10 text-[var(--color-accent)] border-[var(--color-accent)]/20'
-                      }`}
-                    >
-                      <Icon size={22} />
-                    </motion.div>
-
-                    <span
-                      className={`font-display text-6xl font-bold leading-none select-none transition-colors ${
-                        isActive ? 'text-[var(--color-accent)]/20' : 'text-[var(--color-accent)]/[0.08]'
-                      }`}
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-
-                  <div className="relative">
-                    <div className="font-display text-[1.85rem] sm:text-[2.05rem] font-bold text-[var(--color-text)] leading-[1.05] tracking-tight mb-2">
-                      {pillar.value}
-                    </div>
-                    <div className="font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)] mb-3">
-                      {pillar.label}
-                    </div>
-                    <p className="font-body text-sm text-[var(--color-text-muted)] leading-relaxed mb-5">
-                      {pillar.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 mb-5">
-                      {pillar.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className={`rounded-full px-2.5 py-1 text-[10px] font-body font-medium tracking-wide border transition-colors ${
-                            isActive
-                              ? 'border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 text-[var(--color-text)]'
-                              : 'border-[var(--color-border)] bg-[var(--color-bg)]/60 text-[var(--color-text-muted)]'
-                          }`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Metric bar */}
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-[10px] font-body uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-                          {pillar.metric.label}
-                        </span>
-                        <span className="text-[10px] font-mono text-[var(--color-accent)]">
-                          {pillar.metric.pct}%
-                        </span>
-                      </div>
-                      <div className="h-1 rounded-full bg-[var(--color-border)]/80 overflow-hidden">
+                <div key={pillar.label} className="contents">
+                  <motion.button
+                    type="button"
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    initial={{ opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.55, delay: 0.12 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -6 }}
+                    className={`group relative text-left rounded-[1.5rem] border p-6 sm:p-7 overflow-hidden transition-shadow duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                      isActive
+                        ? 'border-[var(--color-accent)]/45 bg-[var(--color-bg)] shadow-[0_28px_60px_rgba(232,164,53,0.14)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-surface)]/75 shadow-[0_16px_40px_rgba(0,0,0,0.04)]'
+                    }`}
+                  >
+                    <AnimatePresence>
+                      {isActive && (
                         <motion.div
-                          className="h-full rounded-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-light)]"
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${pillar.metric.pct}%` }}
-                          viewport={{ once: true }}
-                          transition={{ delay: 0.45 + i * 0.12, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                          key="glow"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="absolute inset-0 pointer-events-none bg-gradient-to-br from-[var(--color-accent)]/[0.12] via-transparent to-[var(--color-accent-light)]/[0.06]"
                         />
+                      )}
+                    </AnimatePresence>
+
+                    <motion.div
+                      className="absolute top-0 left-6 right-6 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent"
+                      initial={false}
+                      animate={{ opacity: isActive ? 1 : 0, scaleX: isActive ? 1 : 0.6 }}
+                      transition={{ duration: 0.35 }}
+                    />
+
+                    <div className="relative flex items-start justify-between mb-7">
+                      <motion.div
+                        animate={isActive ? { scale: 1.05, rotate: -6 } : { scale: 1, rotate: 0 }}
+                        transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                        className={`w-12 h-12 rounded-2xl flex items-center justify-center border ${
+                          isActive
+                            ? 'bg-[var(--color-accent)] text-charcoal-900 border-[var(--color-accent)] shadow-[0_10px_24px_rgba(232,164,53,0.35)]'
+                            : 'bg-[var(--color-accent)]/10 text-[var(--color-accent)] border-[var(--color-accent)]/20'
+                        }`}
+                      >
+                        <Icon size={22} />
+                      </motion.div>
+
+                      <span
+                        className={`font-display text-6xl font-bold leading-none select-none transition-colors ${
+                          isActive ? 'text-[var(--color-accent)]/20' : 'text-[var(--color-accent)]/[0.08]'
+                        }`}
+                      >
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+
+                    <div className="relative">
+                      <div className="font-display text-[1.85rem] sm:text-[2.05rem] font-bold text-[var(--color-text)] leading-[1.05] tracking-tight mb-2">
+                        {pillar.value}
+                      </div>
+                      <div className="font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)] mb-3">
+                        {pillar.label}
+                      </div>
+                      <p className="font-body text-sm text-[var(--color-text-muted)] leading-relaxed mb-5">
+                        {pillar.description}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5 mb-5">
+                        {pillar.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className={`rounded-full px-2.5 py-1 text-[10px] font-body font-medium tracking-wide border transition-colors ${
+                              isActive
+                                ? 'border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 text-[var(--color-text)]'
+                                : 'border-[var(--color-border)] bg-[var(--color-bg)]/60 text-[var(--color-text-muted)]'
+                            }`}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="text-[10px] font-body uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+                            {pillar.metric.label}
+                          </span>
+                          <span className="text-[10px] font-mono text-[var(--color-accent)]">
+                            {pillar.metric.pct}%
+                          </span>
+                        </div>
+                        <div className="h-1 rounded-full bg-[var(--color-border)]/80 overflow-hidden">
+                          <motion.div
+                            className="h-full rounded-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-light)]"
+                            initial={{ width: 0 }}
+                            whileInView={{ width: `${pillar.metric.pct}%` }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.45 + i * 0.12, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </motion.button>
+                  </motion.button>
+
+                  {i < PILLARS.length - 1 && (
+                    <div className="hidden sm:flex items-center justify-center w-14 lg:w-20 self-center pointer-events-none">
+                      <CurveArrow
+                        lit={active >= i}
+                        delay={0.45 + i * 0.12}
+                        bow={i % 2 === 0 ? 'up' : 'down'}
+                      />
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
