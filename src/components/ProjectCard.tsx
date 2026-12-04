@@ -125,30 +125,28 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[var(--color-accent)]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
         <h3
-          className={`font-display font-bold text-[var(--color-text)] leading-snug mb-2 group-hover:text-[var(--color-accent)] transition-colors ${
-            featuredLayout ? 'text-2xl sm:text-3xl' : 'text-xl'
+          className={`font-display font-bold text-[var(--color-text)] leading-snug mb-2 line-clamp-2 group-hover:text-[var(--color-accent)] transition-colors ${
+            featuredLayout ? 'text-2xl sm:text-3xl min-h-[4.5rem]' : 'text-xl min-h-[3.5rem]'
           }`}
         >
           {project.title}
         </h3>
 
         <p
-          className={`font-body text-[var(--color-text-muted)] leading-relaxed mb-5 ${
-            featuredLayout
-              ? 'text-sm sm:text-base line-clamp-3 max-w-xl min-h-[4.5rem]'
-              : 'text-sm line-clamp-2 min-h-[2.75rem]'
+          className={`font-body text-[var(--color-text-muted)] leading-relaxed mb-4 line-clamp-2 ${
+            featuredLayout ? 'text-sm sm:text-base max-w-xl min-h-[3rem]' : 'text-sm min-h-[2.75rem]'
           }`}
         >
           {project.description}
         </p>
 
-        {/* Compact problem / impact — fixed min heights keep cards aligned */}
+        {/* Problem / impact — equal blocks so dividers line up across cards */}
         <div
-          className={`grid gap-3 mb-5 flex-1 content-start ${
+          className={`grid gap-3 mb-4 flex-1 content-start ${
             featuredLayout ? 'sm:grid-cols-2' : 'grid-cols-1'
           }`}
         >
-          <div className="relative pl-3 min-h-[4.75rem]">
+          <div className="relative pl-3 h-[4.5rem]">
             <span className="absolute left-0 top-0 bottom-0 w-[2px] rounded-full bg-[var(--color-accent)]/70" />
             <div className="text-[10px] font-body font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)] mb-1">
               Problem
@@ -157,7 +155,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               {project.problem}
             </p>
           </div>
-          <div className="relative pl-3 min-h-[4.75rem]">
+          <div className="relative pl-3 h-[4.5rem]">
             <span className="absolute left-0 top-0 bottom-0 w-[2px] rounded-full bg-[var(--color-text)]/25 group-hover:bg-[var(--color-accent)]/40 transition-colors" />
             <div className="text-[10px] font-body font-semibold uppercase tracking-[0.14em] text-[var(--color-text)] mb-1">
               Impact
@@ -168,58 +166,56 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
         </div>
 
-        {/* Footer actions — consistent height & GitHub always right */}
-        <div className="mt-auto flex items-center gap-2 pt-4 border-t border-[var(--color-border)]/80 min-h-[3.5rem]">
-          <div className="flex flex-1 flex-wrap items-center gap-2 min-w-0">
-            {hasCaseStudy && onOpenCaseStudy && (
-              <motion.button
-                type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => {
-                  playClickSound();
-                  onOpenCaseStudy(project);
-                }}
-                className="btn-primary text-xs px-4 py-2.5 justify-center shrink-0 shadow-[0_10px_24px_rgba(232,164,53,0.28)]"
-              >
-                <RiFileList3Line size={14} /> Case Study
-              </motion.button>
-            )}
-            {project.liveUrl !== '#' && (
-              <motion.a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -1 }}
-                onClick={() => playClickSound()}
-                className="btn-outline text-xs px-4 py-2.5 justify-center shrink-0"
-              >
-                Live Demo <RiExternalLinkLine size={13} />
-              </motion.a>
-            )}
-            {project.githubUrl && project.liveUrl === '#' && !hasCaseStudy && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => playClickSound()}
-                className="btn-outline text-xs px-4 py-2.5 justify-center shrink-0"
-              >
-                <RiGithubLine size={14} /> Code
-              </a>
-            )}
-            {!hasCaseStudy && project.liveUrl === '#' && !project.githubUrl && (
-              <span className="inline-flex items-center gap-1 text-xs font-body text-[var(--color-text-muted)]">
-                Details soon <RiArrowRightUpLine size={13} />
-              </span>
-            )}
-            {featuredLayout && hasCaseStudy && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-body text-[var(--color-text-muted)]">
-                Full breakdown inside
-                <RiArrowRightUpLine size={13} className="text-[var(--color-accent)]" />
-              </span>
-            )}
-          </div>
+        {/* Fixed single-row footer — never wraps, same height on every card */}
+        <div className="mt-auto grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2.5rem] gap-2 items-center pt-4 border-t border-[var(--color-border)]/80 h-[3.75rem] box-border">
+          {hasCaseStudy && onOpenCaseStudy ? (
+            <motion.button
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => {
+                playClickSound();
+                onOpenCaseStudy(project);
+              }}
+              className="btn-primary !px-2.5 !py-2 text-[11px] justify-center w-full min-w-0 shadow-[0_8px_20px_rgba(232,164,53,0.25)]"
+            >
+              <RiFileList3Line size={13} className="shrink-0" />
+              <span className="truncate">Case Study</span>
+            </motion.button>
+          ) : (
+            <span className="block h-9" aria-hidden />
+          )}
+
+          {project.liveUrl !== '#' ? (
+            <motion.a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -1 }}
+              onClick={() => playClickSound()}
+              className="btn-outline !px-2.5 !py-2 text-[11px] justify-center w-full min-w-0"
+            >
+              <span className="truncate">Live Demo</span>
+              <RiExternalLinkLine size={12} className="shrink-0" />
+            </motion.a>
+          ) : project.githubUrl && !hasCaseStudy ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => playClickSound()}
+              className="btn-outline !px-2.5 !py-2 text-[11px] justify-center w-full min-w-0"
+            >
+              <RiGithubLine size={13} className="shrink-0" />
+              <span className="truncate">Code</span>
+            </a>
+          ) : !hasCaseStudy && !project.githubUrl ? (
+            <span className="inline-flex items-center justify-center gap-1 text-[11px] font-body text-[var(--color-text-muted)] h-9">
+              Soon <RiArrowRightUpLine size={12} />
+            </span>
+          ) : (
+            <span className="block h-9" aria-hidden />
+          )}
 
           {project.githubUrl && (project.liveUrl !== '#' || hasCaseStudy) ? (
             <a
@@ -227,13 +223,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playClickSound()}
-              className="inline-flex items-center justify-center rounded-full border border-[var(--color-border)] w-10 h-10 shrink-0 text-[var(--color-text-muted)] hover:border-[var(--color-accent)]/45 hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/5 transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-[var(--color-border)] w-10 h-9 text-[var(--color-text-muted)] hover:border-[var(--color-accent)]/45 hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/5 transition-colors"
               aria-label={`View ${project.title} code`}
             >
               <RiGithubLine size={15} />
             </a>
           ) : (
-            <span className="w-10 h-10 shrink-0 invisible" aria-hidden />
+            <span className="block w-10 h-9" aria-hidden />
           )}
         </div>
       </div>

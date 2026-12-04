@@ -261,7 +261,7 @@ export const Projects: React.FC = () => {
   });
 
   return (
-    <section id="projects" className="section-padding relative overflow-hidden bg-[var(--color-surface)]">
+    <section id="projects" className="pt-20 sm:pt-28 pb-12 sm:pb-16 relative overflow-hidden bg-[var(--color-surface)]">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(232,164,53,0.10),transparent_55%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(245,199,106,0.07),transparent_50%)]" />
@@ -414,7 +414,7 @@ export const Projects: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="mt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)]/70 px-5 py-4 backdrop-blur-sm"
+          className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)]/70 px-5 py-4 backdrop-blur-sm"
         >
           <div>
             <p className="font-body text-sm font-semibold text-[var(--color-text)]">Want to see more?</p>
