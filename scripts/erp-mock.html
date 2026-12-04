@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #e8eef5;
+      width: 1440px;
+      height: 900px;
+      overflow: hidden;
+      color: #0f2744;
+    }
+    .shell { display: grid; grid-template-columns: 240px 1fr; height: 100%; }
+    .rail {
+      background: #0b1f36;
+      color: #d7e6f5;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; padding: 4px 8px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #2ec4b6, #3aa0ff);
+      display: grid; place-items: center; font-weight: 700; color: white; font-size: 14px;
+    }
+    .brand h1 { font-size: 15px; color: white; line-height: 1.2; }
+    .brand p { font-size: 11px; color: #8aa0b8; }
+    .nav-item {
+      padding: 11px 12px; border-radius: 10px; font-size: 13px; color: #b7c9dc;
+    }
+    .nav-item.active { background: rgba(46,196,182,0.18); color: #7ef0e3; }
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .top {
+      height: 68px; background: rgba(255,255,255,0.82); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d5e0ec; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 28px;
+    }
+    .top h2 { font-size: 18px; }
+    .chip {
+      background: #e7f8f5; color: #128a7c; border: 1px solid #b7ebe2;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+    }
+    .content { padding: 24px 28px; display: grid; gap: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat {
+      background: white; border: 1px solid #dbe5f0; border-radius: 16px;
+      padding: 18px; box-shadow: 0 10px 30px rgba(15,39,68,0.04);
+    }
+    .stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7f96; margin-bottom: 8px; }
+    .stat .value { font-size: 28px; font-weight: 700; }
+    .stat .delta { margin-top: 6px; font-size: 12px; color: #1f9d78; }
+    .panels { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+    .panel {
+      background: white; border: 1px solid #dbe5f0; border-radius: 16px;
+      padding: 18px; box-shadow: 0 10px 30px rgba(15,39,68,0.04); min-height: 360px;
+    }
+    .panel h3 { font-size: 15px; margin-bottom: 14px; }
+    .bars { display: flex; align-items: flex-end; gap: 10px; height: 220px; padding-top: 20px; }
+    .bar {
+      flex: 1; border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, #3aa0ff, #2ec4b6);
+      opacity: 0.85;
+    }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid #eef3f8; font-size: 13px;
+    }
+    .row:last-child { border-bottom: 0; }
+    .tag {
+      font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px;
+      background: #eef6ff; color: #2b6cb0;
+    }
+    .tag.ok { background: #e8f8f0; color: #1f9d78; }
+    .tag.warn { background: #fff4e5; color: #c47b16; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand">
+        <div class="logo">MS</div>
+        <div>
+          <h1>Mobile Shop ERP</h1>
+          <p>ERP &amp; POS</p>
+        </div>
+      </div>
+      <div class="nav-item active">Dashboard</div>
+      <div class="nav-item">POS / Sales</div>
+      <div class="nav-item">Inventory</div>
+      <div class="nav-item">IMEI Lookup</div>
+      <div class="nav-item">Purchases</div>
+      <div class="nav-item">Customers</div>
+      <div class="nav-item">Reports</div>
+      <div class="nav-item">Settings</div>
+    </aside>
+    <section class="main">
+      <header class="top">
+        <h2>Today at a glance</h2>
+        <div class="chip">Live shop session</div>
+      </header>
+      <div class="content">
+        <div class="stats">
+          <div class="stat"><div class="label">Sales today</div><div class="value">₨ 184k</div><div class="delta">+12% vs yesterday</div></div>
+          <div class="stat"><div class="label">Units sold</div><div class="value">47</div><div class="delta">+8 phones</div></div>
+          <div class="stat"><div class="label">Stock alerts</div><div class="value">6</div><div class="delta">3 critical SKUs</div></div>
+          <div class="stat"><div class="label">Open invoices</div><div class="value">12</div><div class="delta">₨ 62k pending</div></div>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <h3>Weekly sales</h3>
+            <div class="bars">
+              <div class="bar" style="height:42%"></div>
+              <div class="bar" style="height:58%"></div>
+              <div class="bar" style="height:49%"></div>
+              <div class="bar" style="height:72%"></div>
+              <div class="bar" style="height:64%"></div>
+              <div class="bar" style="height:88%"></div>
+              <div class="bar" style="height:76%"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Recent movements</h3>
+            <div class="row"><span>iPhone 14 · IMEI sale</span><span class="tag ok">Sold</span></div>
+            <div class="row"><span>Samsung A54 stock in</span><span class="tag">Purchase</span></div>
+            <div class="row"><span>Pixel 7 transfer</span><span class="tag warn">Transfer</span></div>
+            <div class="row"><span>Trade-in credit applied</span><span class="tag ok">POS</span></div>
+            <div class="row"><span>Low stock · Redmi Note</span><span class="tag warn">Alert</span></div>
+            <div class="row"><span>Supplier return · 2 units</span><span class="tag">Return</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

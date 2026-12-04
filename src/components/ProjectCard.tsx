@@ -1,5 +1,10 @@
 import { motion } from 'framer-motion';
-import { RiExternalLinkLine, RiGithubLine, RiFileList3Line } from 'react-icons/ri';
+import {
+  RiExternalLinkLine,
+  RiGithubLine,
+  RiFileList3Line,
+  RiArrowRightUpLine,
+} from 'react-icons/ri';
 import type { Project } from '../types';
 import { OptimizedBackgroundImage } from './OptimizedBackgroundImage';
 import { playClickSound } from '../utils/sounds';
@@ -8,41 +13,76 @@ interface ProjectCardProps {
   project: Project;
   index: number;
   onOpenCaseStudy?: (project: Project) => void;
+  featuredLayout?: boolean;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpenCaseStudy }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({
+  project,
+  index,
+  onOpenCaseStudy,
+  featuredLayout = false,
+}) => {
   const hasCaseStudy = Boolean(project.approach || project.results?.length);
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 40 }}
+      layout
+      initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="group card-base overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300"
+      exit={{ opacity: 0, scale: 0.97, y: 12 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.5, delay: Math.min(index, 5) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -7 }}
+      className={`group relative flex overflow-hidden rounded-[1.6rem] border border-[var(--color-border)] bg-[var(--color-bg)] shadow-[0_20px_50px_rgba(0,0,0,0.05)] hover:border-[var(--color-accent)]/40 hover:shadow-[0_30px_70px_rgba(232,164,53,0.14)] transition-[border-color,box-shadow] duration-300 ${
+        featuredLayout
+          ? 'flex-col lg:flex-row lg:col-span-3 min-h-0'
+          : 'flex-col'
+      }`}
     >
-      <OptimizedBackgroundImage
-        src={project.image}
-        className="relative overflow-hidden h-48 bg-[var(--color-surface)] bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+      {/* Hover shine */}
+      <div className="pointer-events-none absolute inset-0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 overflow-hidden">
+        <div className="absolute -inset-y-8 -left-1/3 w-1/3 rotate-12 bg-gradient-to-r from-transparent via-white/25 to-transparent translate-x-0 group-hover:translate-x-[350%] transition-transform duration-1000 ease-out" />
+      </div>
+
+      {/* Image */}
+      <div
+        className={`relative overflow-hidden bg-[var(--color-surface)] ${
+          featuredLayout
+            ? 'h-64 sm:h-72 lg:h-auto lg:w-[48%] lg:min-h-[340px] shrink-0'
+            : 'h-56 sm:h-60'
+        }`}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <OptimizedBackgroundImage
+          src={project.image}
+          className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[radial-gradient(ellipse_at_top_right,rgba(232,164,53,0.22),transparent_55%)] pointer-events-none" />
 
-        {project.featured && (
-          <div className="absolute top-3 left-3 bg-[var(--color-accent)] text-charcoal-900 text-[10px] font-body font-semibold px-2.5 py-1 rounded-full uppercase tracking-widest">
-            Featured
-          </div>
-        )}
+        <div className="absolute top-3.5 left-3.5 z-10 flex flex-wrap gap-1.5">
+          {project.featured && (
+            <span className="bg-[var(--color-accent)] text-charcoal-900 text-[10px] font-body font-semibold px-2.5 py-1 rounded-full uppercase tracking-[0.14em] shadow-[0_8px_18px_rgba(232,164,53,0.4)]">
+              Featured
+            </span>
+          )}
+          {project.category && (
+            <span className="bg-white/90 text-charcoal-900 text-[10px] font-body font-semibold px-2.5 py-1 rounded-full uppercase tracking-[0.12em] backdrop-blur-md">
+              {project.category}
+            </span>
+          )}
+        </div>
 
-        <div className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute top-3.5 right-3.5 z-10 flex gap-2 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
           {project.liveUrl !== '#' && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 bg-white/90 rounded-full flex items-center justify-center text-charcoal-900 hover:bg-[var(--color-accent)] transition-colors"
+              onClick={() => playClickSound()}
+              className="w-9 h-9 bg-white/95 rounded-full flex items-center justify-center text-charcoal-900 hover:bg-[var(--color-accent)] transition-colors shadow-lg"
               aria-label={`Visit ${project.title} live`}
             >
-              <RiExternalLinkLine size={14} />
+              <RiExternalLinkLine size={15} />
             </a>
           )}
           {project.githubUrl && (
@@ -50,74 +90,113 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 bg-white/90 rounded-full flex items-center justify-center text-charcoal-900 hover:bg-[var(--color-accent)] transition-colors"
+              onClick={() => playClickSound()}
+              className="w-9 h-9 bg-white/95 rounded-full flex items-center justify-center text-charcoal-900 hover:bg-[var(--color-accent)] transition-colors shadow-lg"
               aria-label={`View ${project.title} on GitHub`}
             >
-              <RiGithubLine size={14} />
+              <RiGithubLine size={15} />
             </a>
           )}
         </div>
-      </OptimizedBackgroundImage>
 
-      <div className="flex flex-col flex-1 p-6">
-        <div className="flex flex-wrap gap-1.5 mb-3">
-          {project.tech.slice(0, 3).map((t) => (
-            <span
-              key={t}
-              className="text-[10px] font-body font-semibold px-2 py-0.5 bg-[var(--color-accent)]/10 text-[var(--color-accent)] rounded-full uppercase tracking-wider"
-            >
-              {t}
-            </span>
-          ))}
+        <div className="absolute bottom-0 left-0 right-0 z-10 p-4 sm:p-5 flex items-end justify-between gap-3">
+          <div className="flex flex-wrap gap-1.5 max-w-[80%]">
+            {project.tech.slice(0, featuredLayout ? 4 : 3).map((t) => (
+              <span
+                key={t}
+                className="text-[10px] font-body font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider bg-white/15 text-white border border-white/20 backdrop-blur-md"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+          <span className="font-display text-4xl sm:text-5xl font-bold text-white/20 leading-none select-none group-hover:text-[var(--color-accent)]/50 transition-colors">
+            {String(index + 1).padStart(2, '0')}
+          </span>
         </div>
+      </div>
 
-        <h3 className="font-display text-xl font-bold text-[var(--color-text)] mb-2 group-hover:text-[var(--color-accent)] transition-colors">
+      {/* Body */}
+      <div
+        className={`relative flex flex-col flex-1 ${
+          featuredLayout ? 'p-6 sm:p-8 lg:justify-center' : 'p-5 sm:p-6'
+        }`}
+      >
+        <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[var(--color-accent)]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+        <h3
+          className={`font-display font-bold text-[var(--color-text)] leading-snug mb-2 group-hover:text-[var(--color-accent)] transition-colors ${
+            featuredLayout ? 'text-2xl sm:text-3xl' : 'text-xl'
+          }`}
+        >
           {project.title}
         </h3>
 
-        <p className="font-body text-sm text-[var(--color-text-muted)] leading-relaxed mb-3">
+        <p
+          className={`font-body text-[var(--color-text-muted)] leading-relaxed mb-5 ${
+            featuredLayout ? 'text-sm sm:text-base line-clamp-3 max-w-xl' : 'text-sm line-clamp-2'
+          }`}
+        >
           {project.description}
         </p>
 
-        <div className="space-y-2 mb-5 flex-1">
-          <div className="flex gap-2 text-sm">
-            <span className="text-[var(--color-accent)] font-semibold shrink-0">Problem</span>
-            <span className="text-[var(--color-text-muted)]">{project.problem}</span>
+        {/* Compact problem / impact — accent rails, not nested cards */}
+        <div className={`grid gap-3 mb-6 flex-1 ${featuredLayout ? 'sm:grid-cols-2' : 'grid-cols-1'}`}>
+          <div className="relative pl-3">
+            <span className="absolute left-0 top-0 bottom-0 w-[2px] rounded-full bg-[var(--color-accent)]/70" />
+            <div className="text-[10px] font-body font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)] mb-1">
+              Problem
+            </div>
+            <p className="font-body text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed line-clamp-2">
+              {project.problem}
+            </p>
           </div>
-          <div className="flex gap-2 text-sm">
-            <span className="text-[var(--color-text)] font-semibold shrink-0">Impact</span>
-            <span className="text-[var(--color-text-muted)]">{project.impact}</span>
+          <div className="relative pl-3">
+            <span className="absolute left-0 top-0 bottom-0 w-[2px] rounded-full bg-[var(--color-text)]/25 group-hover:bg-[var(--color-accent)]/40 transition-colors" />
+            <div className="text-[10px] font-body font-semibold uppercase tracking-[0.14em] text-[var(--color-text)] mb-1">
+              Impact
+            </div>
+            <p className="font-body text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed line-clamp-2">
+              {project.impact}
+            </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-4 border-t border-[var(--color-border)]">
+        <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[var(--color-border)]/80">
           {hasCaseStudy && onOpenCaseStudy && (
-            <button
+            <motion.button
               type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => {
                 playClickSound();
                 onOpenCaseStudy(project);
               }}
-              className="btn-primary text-xs px-4 py-2.5 justify-center flex-1"
+              className="btn-primary text-xs px-4 py-2.5 justify-center shadow-[0_10px_24px_rgba(232,164,53,0.28)]"
             >
               <RiFileList3Line size={14} /> Case Study
-            </button>
+            </motion.button>
           )}
           {project.liveUrl !== '#' && (
-            <a
+            <motion.a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`btn-outline text-xs px-4 py-2.5 justify-center ${hasCaseStudy ? '' : 'flex-1'}`}
+              whileHover={{ y: -1 }}
+              onClick={() => playClickSound()}
+              className={`btn-outline text-xs px-4 py-2.5 justify-center ${
+                hasCaseStudy ? '' : 'flex-1'
+              }`}
             >
               Live Demo <RiExternalLinkLine size={13} />
-            </a>
+            </motion.a>
           )}
           {project.githubUrl && project.liveUrl === '#' && !hasCaseStudy && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => playClickSound()}
               className="btn-outline text-xs px-4 py-2.5 flex-1 justify-center"
             >
               <RiGithubLine size={14} /> Code
@@ -128,11 +207,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline text-xs px-4 py-2.5"
+              onClick={() => playClickSound()}
+              className="inline-flex items-center justify-center rounded-full border border-[var(--color-border)] w-10 h-10 text-[var(--color-text-muted)] hover:border-[var(--color-accent)]/45 hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/5 transition-colors"
               aria-label={`View ${project.title} code`}
             >
-              <RiGithubLine size={14} />
+              <RiGithubLine size={15} />
             </a>
+          )}
+          {!hasCaseStudy && project.liveUrl === '#' && !project.githubUrl && (
+            <span className="inline-flex items-center gap-1 text-xs font-body text-[var(--color-text-muted)]">
+              Details soon <RiArrowRightUpLine size={13} />
+            </span>
+          )}
+
+          {featuredLayout && hasCaseStudy && (
+            <span className="ml-auto hidden sm:inline-flex items-center gap-1.5 text-[11px] font-body text-[var(--color-text-muted)]">
+              Full breakdown inside
+              <RiArrowRightUpLine size={13} className="text-[var(--color-accent)]" />
+            </span>
           )}
         </div>
       </div>

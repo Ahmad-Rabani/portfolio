@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { RiArrowRightUpLine, RiGithubFill } from 'react-icons/ri';
 import { ProjectCard } from '../components/ProjectCard';
 import { CaseStudyModal } from '../components/CaseStudyModal';
 import type { Project } from '../types';
+import { playClickSound } from '../utils/sounds';
 
 const PROJECTS: Project[] = [
   {
@@ -95,18 +97,27 @@ const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    id: 3,
-    title: 'Weather App',
+    id: 13,
+    title: 'Mobile Shop ERP & POS',
     description:
-      'A real-time weather forecasting application with current conditions, 7-day forecasts, and location-based weather data. Features interactive maps and detailed meteorological information.',
+      'A full shop operations platform for mobile retailers — POS sales, IMEI-tracked inventory, purchases, trade-ins, parties, and live dashboards.',
     problem:
-      'Users needed a clean, intuitive way to access accurate weather information without cluttered interfaces.',
-    impact: 'Provides accurate weather data with intuitive UI, helping users plan their day effectively.',
-    tech: ['React', 'API Integration', 'Tailwind CSS'],
-    image: '/project%20images/weather-app.png',
-    liveUrl: 'https://weather-app-plum-one-90.vercel.app/',
-    githubUrl: 'https://github.com/Ahmad-Rabani/weather-app',
-    featured: false,
+      'Phone shops juggle sales, stock, and supplier flows across spreadsheets and disconnected tools, which breaks IMEI traceability.',
+    impact:
+      'One ERP/POS workflow for counters: sell with IMEI confidence, keep stock accurate, and track purchases, returns, and alerts in real time.',
+    tech: ['Angular', 'TypeScript', 'Angular Material'],
+    image: '/project%20images/mobile-erp.png',
+    liveUrl: '#',
+    featured: true,
+    role: 'Frontend developer — shop ERP UI, POS flows, and inventory screens',
+    approach:
+      'Built the Angular 18 SPA against a REST ERP backend with permission-aware routes, catalog/inventory modules, purchasing + trade-ins, and a live operations dashboard for shop staff.',
+    results: [
+      'POS and inventory flows with IMEI-aware stock movement',
+      'Purchases, supplier returns, and trade-in handling in one place',
+      'Permission-guarded shop screens with in-memory session security',
+      'Dashboard visibility for sales, alerts, and recent stock activity',
+    ],
   },
   {
     id: 4,
@@ -211,10 +222,32 @@ const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/Ahmad-Rabani/Notes-React',
     featured: false,
   },
+  {
+    id: 3,
+    title: 'Weather App',
+    description:
+      'A real-time weather forecasting application with current conditions, 7-day forecasts, and location-based weather data. Features interactive maps and detailed meteorological information.',
+    problem:
+      'Users needed a clean, intuitive way to access accurate weather information without cluttered interfaces.',
+    impact: 'Provides accurate weather data with intuitive UI, helping users plan their day effectively.',
+    tech: ['React', 'API Integration', 'Tailwind CSS'],
+    image: '/project%20images/weather-app.png',
+    liveUrl: 'https://weather-app-plum-one-90.vercel.app/',
+    githubUrl: 'https://github.com/Ahmad-Rabani/weather-app',
+    featured: false,
+  },
 ];
 
-const FILTERS = ['All', 'Featured', 'Garage', 'Dental', 'React', 'Ant Design', 'Tailwind CSS'] as const;
-type Filter = (typeof FILTERS)[number];
+const FILTERS = [
+  { id: 'All', label: 'All' },
+  { id: 'Featured', label: 'Featured' },
+  { id: 'Garage', label: 'Garage' },
+  { id: 'Dental', label: 'Dental' },
+  { id: 'React', label: 'React' },
+  { id: 'Ant Design', label: 'Ant' },
+  { id: 'Tailwind CSS', label: 'Tailwind' },
+] as const;
+type Filter = (typeof FILTERS)[number]['id'];
 
 export const Projects: React.FC = () => {
   const [active, setActive] = useState<Filter>('All');
@@ -228,77 +261,177 @@ export const Projects: React.FC = () => {
   });
 
   return (
-    <section id="projects" className="section-padding bg-[var(--color-surface)]">
-      <div className="section-container">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+    <section id="projects" className="section-padding relative overflow-hidden bg-[var(--color-surface)]">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(232,164,53,0.10),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(245,199,106,0.07),transparent_50%)]" />
+        <motion.div
+          className="absolute top-[12%] right-[8%] w-72 h-72 rounded-full bg-[var(--color-accent)]/12 blur-3xl"
+          animate={{ scale: [1, 1.12, 1], opacity: [0.25, 0.45, 0.25] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
+          style={{
+            backgroundImage:
+              'linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
+            maskImage: 'radial-gradient(ellipse at center, black 15%, transparent 72%)',
+          }}
+        />
+      </div>
+
+      <div className="section-container relative">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="max-w-xl"
           >
             <span className="label-text">My Work</span>
             <div className="divider-line my-3" />
             <h2 className="section-heading">
               Selected{' '}
-              <span className="font-display italic font-normal text-[var(--color-text-muted)]">
+              <span className="relative inline-block font-display italic font-normal text-[var(--color-text-muted)]">
                 projects
+                <motion.span
+                  className="absolute -bottom-1 left-0 right-0 h-[0.12em] rounded-full bg-[var(--color-accent)]/40"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.35, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ transformOrigin: 'left' }}
+                />
               </span>
             </h2>
-            <p className="body-text text-sm mt-3 max-w-lg">
-              Open a case study on featured work to see the problem, approach, and results — not just a screenshot.
+            <p className="body-text text-sm mt-4">
+              Case studies on featured work — problem, approach, and results, not just a screenshot.
             </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap gap-2"
+            transition={{ duration: 0.45, delay: 0.12 }}
+            className="inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-[var(--color-border)] bg-[var(--color-bg)]/80 px-3.5 py-1.5 text-[11px] font-body text-[var(--color-text-muted)] shadow-sm shrink-0"
           >
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                onClick={() => setActive(f)}
-                className={`px-4 py-1.5 rounded-full text-xs font-body font-semibold tracking-wide transition-all duration-200 ${
-                  active === f
-                    ? 'bg-[var(--color-accent)] text-charcoal-900'
-                    : 'bg-[var(--color-bg)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
-                }`}
-              >
-                {f}
-              </button>
-            ))}
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] animate-ping opacity-50" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
+            </span>
+            <span className="font-semibold text-[var(--color-accent)]">{filtered.length}</span>
+            {active === 'All' ? 'projects' : `in ${active}`}
           </motion.div>
         </div>
 
-        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={i}
-              onOpenCaseStudy={setCaseStudy}
-            />
-          ))}
-        </motion.div>
-
+        {/* Full-width filter rail — scrolls on small screens, no awkward wrap */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mt-14"
+          transition={{ duration: 0.5, delay: 0.18 }}
+          className="relative mb-10"
         >
-          <p className="body-text mb-4">Want to see more?</p>
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 z-10 bg-gradient-to-r from-[var(--color-surface)] to-transparent sm:hidden" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 z-10 bg-gradient-to-l from-[var(--color-surface)] to-transparent sm:hidden" />
+
+          <div className="overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-1 px-1">
+            <div
+              role="tablist"
+              aria-label="Filter projects"
+              className="inline-flex min-w-full sm:min-w-0 sm:flex sm:flex-wrap items-center gap-1.5 p-1.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)]/75 backdrop-blur-md shadow-[0_14px_36px_rgba(0,0,0,0.045)]"
+            >
+              {FILTERS.map(({ id, label }) => {
+                const isActive = active === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      playClickSound();
+                      setActive(id);
+                    }}
+                    className={`relative shrink-0 px-3.5 sm:px-4 py-2 rounded-full text-xs font-body font-semibold tracking-wide transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                      isActive
+                        ? 'text-charcoal-900'
+                        : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="project-filter-pill"
+                        className="absolute inset-0 rounded-full bg-[var(--color-accent)] shadow-[0_8px_22px_rgba(232,164,53,0.32)]"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative z-10">{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project, i) => {
+              const useFeatured =
+                i === 0 &&
+                project.featured &&
+                (active === 'All' || active === 'Featured') &&
+                Boolean(project.approach || project.results?.length);
+
+              return (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={i}
+                  featuredLayout={useFeatured}
+                  onOpenCaseStudy={setCaseStudy}
+                />
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
+
+        {filtered.length === 0 && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center body-text py-16"
+          >
+            No projects match this filter yet.
+          </motion.p>
+        )}
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="mt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)]/70 px-5 py-4 backdrop-blur-sm"
+        >
+          <div>
+            <p className="font-body text-sm font-semibold text-[var(--color-text)]">Want to see more?</p>
+            <p className="font-body text-sm text-[var(--color-text-muted)] mt-0.5">
+              Experiments, older builds, and WIP live on GitHub.
+            </p>
+          </div>
           <a
             href="https://github.com/Ahmad-Rabani"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-outline"
+            onClick={() => playClickSound()}
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-body font-semibold text-[var(--color-text)] hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)] transition-colors"
           >
-            View All on GitHub
+            <RiGithubFill size={16} />
+            View on GitHub
+            <RiArrowRightUpLine size={15} />
           </a>
         </motion.div>
       </div>
