@@ -22,10 +22,8 @@ export const About: React.FC = () => {
             className="relative"
           >
             <div className="relative rounded-3xl overflow-hidden aspect-[4/3] bg-[var(--color-bg)]">
-              {/* Decorative content */}
               <div className="absolute inset-0 flex items-center justify-center p-8">
                 <div className="w-full max-w-sm">
-                  {/* Code-like visual block */}
                   <div className="card-base p-5 font-mono text-xs leading-relaxed shadow-md">
                     <div className="flex items-center gap-1.5 mb-3">
                       <div className="w-3 h-3 rounded-full bg-red-400" />
@@ -43,7 +41,6 @@ export const About: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Stats row */}
                   <div className="grid grid-cols-3 gap-3 mt-4">
                     {[
                       { val: '3+', label: 'Years' },
@@ -59,7 +56,6 @@ export const About: React.FC = () => {
                 </div>
               </div>
 
-              {/* Decorative corner accent */}
               <div className="absolute top-0 right-0 w-24 h-24 bg-[var(--color-accent)]/10 rounded-bl-[80px]" />
               <div className="absolute bottom-0 left-0 w-16 h-16 bg-[var(--color-accent)]/10 rounded-tr-[60px]" />
             </div>
@@ -95,7 +91,6 @@ export const About: React.FC = () => {
               teams to bring ideas to life — on time and with quality.
             </p>
 
-            {/* Highlights */}
             <ul className="space-y-3">
               {HIGHLIGHTS.map((text) => (
                 <li key={text} className="flex items-start gap-3">

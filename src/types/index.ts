@@ -10,6 +10,10 @@ export interface Project {
   githubUrl?: string;
   featured?: boolean;
   category?: string;
+  /** Short case-study narrative for featured work */
+  approach?: string;
+  results?: string[];
+  role?: string;
 }
 
 export interface Skill {

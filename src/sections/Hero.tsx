@@ -44,9 +44,15 @@ export const Hero: React.FC = () => {
           {/* Left — Text Content */}
           <div className="order-2 lg:order-1">
             {/* Label */}
-            <motion.div {...fadeUp(0.1)} className="flex items-center gap-3 mb-6">
-              <div className="w-2 h-2 bg-[var(--color-accent)] rounded-full animate-pulse" />
-              <span className="label-text">Available for work</span>
+            <motion.div {...fadeUp(0.1)} className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-6">
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 bg-[var(--color-accent)] rounded-full animate-pulse" />
+                <span className="label-text">Available for work</span>
+              </div>
+              <span className="hidden sm:inline w-px h-3 bg-[var(--color-border)]" />
+              <span className="text-xs font-body text-[var(--color-text-muted)] tracking-wide">
+                React / Frontend · Pakistan · Open to remote
+              </span>
             </motion.div>
 
             {/* Heading */}
@@ -64,8 +70,8 @@ export const Hero: React.FC = () => {
 
             {/* Subheading */}
             <motion.p {...fadeUp(0.35)} className="body-text max-w-xl mb-8">
-              I build fast, responsive, and intuitive web applications that solve real-world problems.
-              Focused on delivering value through clean code and thoughtful design.
+              I build fast, responsive React apps for products that need clarity — from garage ops and warehouse
+              tools to polished marketing sites. Clean code, thoughtful UX, shipped on time.
             </motion.p>
 
             {/* CTA Buttons */}

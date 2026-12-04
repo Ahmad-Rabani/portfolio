@@ -12,12 +12,11 @@ const EXPERIENCES: ExperienceItem[] = [
     location: 'Onsite',
     current: true,
     achievements: [
-      'Developing Garage Management System (GMS) with multi-module architecture for vehicle intake, inspections, and invoicing',
-      'Built vehicle-first search flow with debounced API calls and multi-step wizard UX with conditional step skipping',
-      'Implemented SVG-based vehicle damage marking system with coordinate capture for inspection module',
-      'Designed comprehensive invoice and feedback modules with star ratings and public API integration for customer reviews',
-      'Integrated multi-language support and privilege-based menu controls across application modules',
-      'Managed messages and notes functionality with cartId-based conditional API logic and safe conditional rendering',
+      'Shipped Garage Management System modules that unify vehicle intake, inspections, jobs, and invoicing for daily shop use',
+      'Cut booking friction with vehicle-first search, debounced APIs, and a multi-step wizard that skips irrelevant steps',
+      'Replaced vague inspection notes with SVG damage marking and precise coordinate capture',
+      'Launched invoice + public star-rating feedback so customers can review completed work',
+      'Rolled out multi-language UI and privilege-based menus so teams only see what they can act on',
     ],
   },
   {
@@ -28,10 +27,10 @@ const EXPERIENCES: ExperienceItem[] = [
     location: 'Remote',
     current: false,
     achievements: [
-      'Collaborated in developing and maintaining responsive web applications using React.js with focus on performance and scalability',
-      'Implemented reusable, modular UI components adhering to best practices and design standards',
-      'Worked with cross-functional teams to deliver features, debug issues, and optimize application performance',
-      'Gained hands-on experience with state management libraries, API integration, and modern tools like Next.js',
+      'Delivered responsive React apps with reusable UI systems that sped up feature delivery across the team',
+      'Improved load and interaction performance through careful state management and API integration',
+      'Partnered with design and backend to ship production features and resolve production bugs quickly',
+      'Adopted Next.js patterns for faster routes and cleaner data-fetching in client projects',
     ],
   },
   {
@@ -42,10 +41,9 @@ const EXPERIENCES: ExperienceItem[] = [
     location: 'Onsite',
     current: false,
     achievements: [
-      'Completed internship that transitioned into a full-time role, gaining foundational experience in software development',
-      'Worked on front-end development projects using React, JavaScript, TypeScript, and Next.js',
-      'Designed and executed user interfaces, improving application performance and user experience',
-      'Collaborated with dynamic teams to develop and maintain scalable web applications using modern technologies',
+      'Converted an internship into a full-time frontend role by shipping reliable React/TypeScript UI',
+      'Built and polished interfaces that improved usability on production web apps',
+      'Helped the team maintain scalable React/Next.js features with clear component boundaries',
     ],
   },
 ];
