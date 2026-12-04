@@ -212,7 +212,7 @@ export const Skills: React.FC = () => {
   const compact = activeGroup.skills.length <= 3;
 
   return (
-    <section id="skills" className="pt-12 sm:pt-16 pb-20 sm:pb-28 relative overflow-hidden">
+    <section id="skills" className="section-padding pt-14 sm:pt-16 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(232,164,53,0.12),transparent_55%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(245,199,106,0.08),transparent_50%)]" />

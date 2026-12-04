@@ -107,7 +107,7 @@ export const Navbar: React.FC = () => {
             >
               <div className="relative w-9 h-9 rounded-full bg-[var(--color-accent)] flex items-center justify-center shadow-[0_6px_18px_rgba(232,164,53,0.4)] group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                 <span className="font-display font-bold text-charcoal-900 text-sm leading-none">R</span>
-                <span className="absolute -right-0.5 -top-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[var(--color-bg)]" />
+                <span className="absolute -right-0.5 -top-0.5 w-2.5 h-2.5 rounded-full bg-[var(--color-accent)] border-2 border-[var(--color-bg)] shadow-[0_0_0_1px_rgba(232,164,53,0.35)]" />
               </div>
               <div className="hidden sm:block text-left leading-none">
                 <span className="font-display font-bold text-[var(--color-text)] text-[17px] tracking-tight">

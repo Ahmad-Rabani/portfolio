@@ -404,10 +404,7 @@ export const Contact: React.FC = () => {
 
             <div className="relative p-5 sm:p-6 border-b border-[var(--color-border)]/80">
               <div className="flex items-center gap-2.5 mb-3">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] animate-ping opacity-55" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--color-accent)]" />
-                </span>
+                <span className="status-dot" aria-hidden />
                 <span className="text-[11px] font-body font-semibold text-[var(--color-text)] uppercase tracking-[0.16em]">
                   Available now
                 </span>

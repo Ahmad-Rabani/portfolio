@@ -24,10 +24,13 @@ const MIN_FONT_SIZE = 12;
 const MAX_FONT_SIZE = 24;
 
 const FONT_STACKS: Record<FontFamily, string> = {
-  inter: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  inter: "'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   poppins: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   roboto: "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 };
+
+const DISPLAY_FONT_STACK =
+  "'Playfair Display', Georgia, 'Times New Roman', serif";
 
 const isValidFontFamily = (value: unknown): value is FontFamily => {
   return value === 'inter' || value === 'poppins' || value === 'roboto';
@@ -79,7 +82,8 @@ export const AppearanceProvider: React.FC<{ children: ReactNode }> = ({ children
 
     root.style.setProperty('--base-font-size', `${preferences.fontSize}px`);
     root.style.setProperty('--font-family', fontStack);
-    root.style.setProperty('--font-family-display', fontStack);
+    // Keep expressive display typography brand-locked regardless of body font choice
+    root.style.setProperty('--font-family-display', DISPLAY_FONT_STACK);
   }, [preferences]);
 
   // Warm up selectable fonts early to avoid first-change flash/blink.
@@ -90,6 +94,8 @@ export const AppearanceProvider: React.FC<{ children: ReactNode }> = ({ children
 
     try {
       void Promise.all([
+        document.fonts.load('400 1rem "DM Sans"'),
+        document.fonts.load('700 1rem "Playfair Display"'),
         document.fonts.load('400 1rem Inter'),
         document.fonts.load('400 1rem Poppins'),
         document.fonts.load('400 1rem Roboto'),

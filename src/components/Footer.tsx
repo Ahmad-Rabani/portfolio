@@ -79,8 +79,9 @@ export const Footer: React.FC = () => {
               }}
               className="flex items-center gap-2.5 mb-4 group"
             >
-              <div className="w-9 h-9 bg-[var(--color-accent)] rounded-xl flex items-center justify-center shadow-[0_10px_24px_rgba(232,164,53,0.3)] group-hover:rotate-12 transition-transform duration-300">
+              <div className="relative w-9 h-9 bg-[var(--color-accent)] rounded-full flex items-center justify-center shadow-[0_10px_24px_rgba(232,164,53,0.3)] group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                 <span className="font-display font-bold text-charcoal-900 text-sm">R</span>
+                <span className="absolute -right-0.5 -top-0.5 w-2.5 h-2.5 rounded-full bg-[var(--color-accent)] border-2 border-[var(--color-surface)]" />
               </div>
               <span className="font-display font-bold text-[var(--color-text)] text-lg tracking-tight">
                 Rabani<span className="text-[var(--color-accent)]">.</span>
@@ -93,10 +94,7 @@ export const Footer: React.FC = () => {
             </p>
 
             <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 px-3.5 py-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] animate-ping opacity-55" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)]" />
-              </span>
+              <span className="status-dot" aria-hidden />
               <span className="text-[11px] font-body font-semibold text-[var(--color-text)] uppercase tracking-[0.12em]">
                 Available for work
               </span>

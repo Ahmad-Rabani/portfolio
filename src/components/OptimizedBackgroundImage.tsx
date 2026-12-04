@@ -55,13 +55,13 @@ export const OptimizedBackgroundImage: React.FC<OptimizedBackgroundImageProps> =
   return (
     <div
       ref={containerRef}
-      className={`${className} ${isLoaded ? 'bg-loaded' : 'bg-placeholder'}`}
+      className={`${className} ${isLoaded ? 'bg-loaded' : 'bg-placeholder img-shimmer'}`}
       style={{
         backgroundImage: bgImage ? `url('${bgImage}')` : undefined,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        opacity: isLoaded ? 1 : 0.8,
-        transition: 'opacity 0.3s ease-in',
+        opacity: isLoaded ? 1 : 0.85,
+        transition: 'opacity 0.45s ease',
       }}
     >
       {children}

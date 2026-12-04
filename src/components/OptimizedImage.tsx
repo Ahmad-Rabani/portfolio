@@ -56,17 +56,24 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
   return (
     <img
-    style={{ objectPosition }}
+      style={{ objectPosition }}
       ref={imgRef}
-      src={imageSrc || (blur ? 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"%3E%3Crect fill="%23f0f0f0" width="10" height="10"/%3E%3C/svg%3E' : '')}
+      src={
+        imageSrc ||
+        (blur
+          ? 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"%3E%3Crect fill="%23F5F5EE" width="10" height="10"/%3E%3C/svg%3E'
+          : '')
+      }
       alt={alt}
-      className={`${className} ${isLoaded ? 'fade-in' : blur ? 'blur-sm' : ''}`}
+      className={`${className} transition-opacity duration-500 ${
+        isLoaded ? 'opacity-100 fade-in' : blur ? 'opacity-80 img-shimmer' : 'opacity-70'
+      }`}
       onLoad={() => setIsLoaded(true)}
       onError={() => {
         console.warn(`Failed to load image: ${imageSrc}`);
         setIsLoaded(true);
       }}
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       width={width}
       height={height}

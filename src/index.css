@@ -13,8 +13,10 @@
     --color-accent: #E8A435;
     --color-accent-light: #F5C76A;
     --base-font-size: 16px;
-    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-family-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-family-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    --nav-offset: 5.5rem;
   }
 
   .dark {
@@ -30,6 +32,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-offset);
     font-size: var(--base-font-size);
     font-family: var(--font-family);
     text-size-adjust: 100%;
@@ -42,6 +45,16 @@
     font-family: var(--font-family);
     line-height: 1.6;
     transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    color: var(--color-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   @media (max-width: 640px) {
@@ -71,6 +84,20 @@
   :root.font-resizing *::after {
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -121,6 +148,40 @@
     @apply w-12 h-0.5 bg-[var(--color-accent)] rounded-full;
   }
 
+  .section-rule {
+    @apply mx-auto h-px;
+    width: min(18rem, 55%);
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--color-accent) 45%, transparent),
+      transparent
+    );
+  }
+
+  .status-dot {
+    @apply relative inline-flex h-2 w-2;
+  }
+
+  .status-dot::before {
+    content: '';
+    @apply absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] opacity-60;
+    animation: status-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .status-dot::after {
+    content: '';
+    @apply relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)];
+  }
+
+  @keyframes status-ping {
+    75%,
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+
   /* Noise texture overlay */
   .noise-overlay::after {
     content: '';
@@ -137,25 +198,66 @@
     font-weight: 600;
   }
 
-  /* Hide default cursor on interactive elements - show only custom cursor */
-  button,
-  a,
-  [role="button"],
-  input[type="submit"],
-  input[type="button"],
-  .cursor-pointer {
+  /* Hide system cursor when custom cursor is active (keep text caret on fields) */
+  .has-custom-cursor,
+  .has-custom-cursor * {
     cursor: none !important;
+  }
+
+  .has-custom-cursor input,
+  .has-custom-cursor textarea,
+  .has-custom-cursor select,
+  .has-custom-cursor [contenteditable='true'] {
+    cursor: text !important;
   }
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
   }
   ::-webkit-scrollbar-track {
     background: var(--color-bg);
   }
   ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-accent) 75%, var(--color-border));
+    border-radius: 999px;
+    border: 2px solid var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
     background: var(--color-accent);
-    border-radius: 3px;
+  }
+
+  .img-shimmer {
+    background: linear-gradient(
+      110deg,
+      var(--color-surface) 25%,
+      color-mix(in srgb, var(--color-accent) 12%, var(--color-surface)) 40%,
+      var(--color-surface) 55%
+    );
+    background-size: 200% 100%;
+    animation: img-shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes img-shimmer {
+    0% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: -100% 0;
+    }
+  }
+
+  /* Opacity-only enter — avoid transform so position:fixed children stay viewport-fixed */
+  .page-enter {
+    animation: page-enter 0.55s var(--ease-out-expo) both;
+  }
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }

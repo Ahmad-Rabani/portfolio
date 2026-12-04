@@ -261,7 +261,7 @@ export const Projects: React.FC = () => {
   });
 
   return (
-    <section id="projects" className="pt-20 sm:pt-28 pb-12 sm:pb-16 relative overflow-hidden bg-[var(--color-surface)]">
+    <section id="projects" className="section-padding pb-14 sm:pb-16 relative overflow-hidden bg-[var(--color-surface)]">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(232,164,53,0.10),transparent_55%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(245,199,106,0.07),transparent_50%)]" />

@@ -34,21 +34,26 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <>
       <CustomCursor />
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Summary />
-        <Projects />
-        <Skills />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
       <ScrollToTop />
-    </div>
+      <div className="min-h-screen page-enter">
+        <main>
+          <Hero />
+          <About />
+          <div className="section-rule" aria-hidden />
+          <Summary />
+          <Projects />
+          <div className="section-rule" aria-hidden />
+          <Skills />
+          <Experience />
+          <div className="section-rule" aria-hidden />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 }
 
