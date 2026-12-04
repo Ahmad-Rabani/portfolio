@@ -36,7 +36,7 @@ const PILLARS = [
   },
 ];
 
-/** Soft arch arrow — points right, optional upward bow */
+/** Soft arch arrow — draw-in, flowing dashes, traveling bead */
 const CurveArrow: React.FC<{ lit?: boolean; delay?: number; bow?: 'up' | 'down' }> = ({
   lit = false,
   delay = 0,
@@ -49,24 +49,72 @@ const CurveArrow: React.FC<{ lit?: boolean; delay?: number; bow?: 'up' | 'down' 
       : { line: 'M102 24 L114 14 L100 10', cx: 114, cy: 14 };
 
   return (
-    <svg
+    <motion.svg
       viewBox="0 0 120 44"
-      className={`w-full h-10 overflow-visible transition-colors duration-300 ${
-        lit ? 'text-[var(--color-accent)]' : 'text-[var(--color-accent)]/35'
+      className={`w-full h-11 overflow-visible transition-colors duration-300 ${
+        lit ? 'text-[var(--color-accent)]' : 'text-[var(--color-accent)]/40'
       }`}
       fill="none"
       aria-hidden
+      animate={{ y: bow === 'up' ? [0, -2, 0] : [0, 2, 0] }}
+      transition={{ duration: lit ? 2.4 : 3.6, repeat: Infinity, ease: 'easeInOut' }}
     >
+      {/* Soft base curve */}
       <motion.path
         d={path}
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.5"
         strokeLinecap="round"
+        opacity={0.35}
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      />
+
+      {/* Flowing dash overlay */}
+      <motion.path
+        d={path}
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeDasharray="7 11"
         initial={{ pathLength: 0, opacity: 0 }}
         whileInView={{ pathLength: 1, opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        animate={{ strokeDashoffset: lit ? [0, -36] : [0, -18] }}
+        transition={{
+          pathLength: { delay, duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+          opacity: { delay, duration: 0.4 },
+          strokeDashoffset: {
+            delay: delay + 0.75,
+            duration: lit ? 1.1 : 2.2,
+            repeat: Infinity,
+            ease: 'linear',
+          },
+        }}
       />
+
+      {/* Traveling bead along the curve */}
+      <motion.circle
+        r={lit ? 2.75 : 2.1}
+        fill="currentColor"
+        style={{ offsetPath: `path('${path}')`, offsetRotate: 'auto' }}
+        initial={{ offsetDistance: '0%', opacity: 0 }}
+        animate={{
+          offsetDistance: ['0%', '100%'],
+          opacity: [0, 1, 1, 0],
+        }}
+        transition={{
+          duration: lit ? 1.55 : 2.6,
+          delay: delay + 0.55,
+          repeat: Infinity,
+          ease: 'easeInOut',
+          repeatDelay: 0.4,
+        }}
+      />
+
+      {/* Arrow tip */}
       <motion.path
         d={tip.line}
         stroke="currentColor"
@@ -76,19 +124,30 @@ const CurveArrow: React.FC<{ lit?: boolean; delay?: number; bow?: 'up' | 'down' 
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ delay: delay + 0.45, duration: 0.25 }}
+        animate={lit ? { opacity: [0.65, 1, 0.65] } : { opacity: 0.7 }}
+        transition={{
+          opacity: lit
+            ? { delay: delay + 0.5, duration: 1.4, repeat: Infinity, ease: 'easeInOut' }
+            : { delay: delay + 0.5, duration: 0.3 },
+        }}
       />
       <motion.circle
         cx={tip.cx}
         cy={tip.cy}
-        r="2.25"
+        r="2.4"
         fill="currentColor"
         initial={{ scale: 0 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
-        transition={{ delay: delay + 0.5, type: 'spring', stiffness: 260, damping: 16 }}
+        animate={lit ? { scale: [1, 1.25, 1], opacity: [0.75, 1, 0.75] } : { scale: 1 }}
+        transition={{
+          scale: lit
+            ? { delay: delay + 0.55, duration: 1.4, repeat: Infinity, ease: 'easeInOut' }
+            : { delay: delay + 0.55, type: 'spring', stiffness: 260, damping: 16 },
+          opacity: { duration: 1.4, repeat: Infinity, ease: 'easeInOut' },
+        }}
       />
-    </svg>
+    </motion.svg>
   );
 };
 
