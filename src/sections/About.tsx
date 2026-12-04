@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { RiCheckLine } from 'react-icons/ri';
+import { RiCheckLine, RiReactjsLine, RiFlashlightLine } from 'react-icons/ri';
+import { SiTypescript, SiNextdotjs } from 'react-icons/si';
 
 const HIGHLIGHTS = [
   'Problem-solving mindset — I break complex challenges into clean, manageable solutions',
@@ -8,12 +9,24 @@ const HIGHLIGHTS = [
   'Continuous learner — I adapt quickly to new technologies and changing requirements',
 ];
 
+const STATS = [
+  { val: '3+', label: 'Years' },
+  { val: '15+', label: 'Projects' },
+  { val: '8+', label: 'Clients' },
+];
+
+const STACK = [
+  { label: 'React', icon: <RiReactjsLine size={14} /> },
+  { label: 'TypeScript', icon: <SiTypescript size={12} /> },
+  { label: 'Next.js', icon: <SiNextdotjs size={12} /> },
+];
+
 export const About: React.FC = () => {
   return (
     <section id="about" className="section-padding bg-[var(--color-surface)]">
       <div className="section-container">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left — Visual Block */}
+          {/* Left — Visual composition */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -21,44 +34,115 @@ export const About: React.FC = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <div className="relative rounded-3xl overflow-hidden aspect-[4/3] bg-[var(--color-bg)]">
-              <div className="absolute inset-0 flex items-center justify-center p-8">
-                <div className="w-full max-w-sm">
-                  <div className="card-base p-5 font-mono text-xs leading-relaxed shadow-md">
-                    <div className="flex items-center gap-1.5 mb-3">
-                      <div className="w-3 h-3 rounded-full bg-red-400" />
-                      <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                      <div className="w-3 h-3 rounded-full bg-green-400" />
-                      <span className="ml-2 text-[var(--color-text-muted)] text-[10px]">about.ts</span>
+            <div className="relative rounded-3xl overflow-hidden aspect-[4/3] border border-[var(--color-border)] shadow-xl">
+              {/* Atmosphere */}
+              <div className="absolute inset-0 bg-[var(--color-bg)]" />
+              <div className="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-[var(--color-accent)]/20 blur-3xl" />
+              <div className="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-[var(--color-accent-light)]/15 blur-3xl" />
+              <div
+                className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(circle, var(--color-text) 1px, transparent 1px)',
+                  backgroundSize: '22px 22px',
+                }}
+              />
+
+              {/* Editor card */}
+              <div className="absolute inset-0 flex items-center justify-center p-5 sm:p-8">
+                <motion.div
+                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full max-w-md"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div className="flex flex-wrap gap-2">
+                      {STACK.map((item) => (
+                        <span
+                          key={item.label}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)]/85 backdrop-blur-sm px-2.5 py-1 text-[10px] font-body font-semibold tracking-wide text-[var(--color-text)] shadow-sm"
+                        >
+                          <span className="text-[var(--color-accent)]">{item.icon}</span>
+                          {item.label}
+                        </span>
+                      ))}
                     </div>
-                    <div className="text-[var(--color-text-muted)] space-y-1">
-                      <div><span className="text-blue-400">const</span> <span className="text-[var(--color-accent)]">developer</span> = {'{'}</div>
-                      <div className="pl-4"><span className="text-green-400">name</span>: <span className="text-orange-400">"Ahmad Ali Rabani"</span>,</div>
-                      <div className="pl-4"><span className="text-green-400">role</span>: <span className="text-orange-400">"Frontend Dev"</span>,</div>
-                      <div className="pl-4"><span className="text-green-400">passion</span>: <span className="text-orange-400">"Great UX"</span>,</div>
-                      <div className="pl-4"><span className="text-green-400">coffee</span>: <span className="text-purple-400">true</span>,</div>
-                      <div>{'}'}</div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] text-charcoal-900 px-2.5 py-1 text-[10px] font-body font-semibold uppercase tracking-wider shadow-sm">
+                      <RiFlashlightLine size={12} />
+                      Open to work
+                    </span>
+                  </div>
+
+                  <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-md shadow-2xl overflow-hidden">
+                    <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-bg)]/60">
+                      <span className="text-[10px] font-mono text-[var(--color-text-muted)]">
+                        about.ts
+                      </span>
+                      <span className="ml-auto text-[10px] font-body text-[var(--color-accent)] font-medium">
+                        saved
+                      </span>
+                    </div>
+
+                    <div className="p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-6 sm:leading-7">
+                      <div className="text-[var(--color-text-muted)]">
+                        <span className="text-[#569CD6]">const</span>{' '}
+                        <span className="text-[var(--color-accent)]">developer</span>{' '}
+                        <span className="text-[var(--color-text)]">=</span> {'{'}
+                      </div>
+                      <div className="pl-4 text-[var(--color-text-muted)]">
+                        <span className="text-[#9CDCFE]">name</span>:{' '}
+                        <span className="text-[#CE9178]">"Ahmad Ali Rabani"</span>,
+                      </div>
+                      <div className="pl-4 text-[var(--color-text-muted)]">
+                        <span className="text-[#9CDCFE]">role</span>:{' '}
+                        <span className="text-[#CE9178]">"Frontend Developer"</span>,
+                      </div>
+                      <div className="pl-4 text-[var(--color-text-muted)]">
+                        <span className="text-[#9CDCFE]">focus</span>:{' '}
+                        <span className="text-[#CE9178]">"React · UX · Speed"</span>,
+                      </div>
+                      <div className="pl-4 text-[var(--color-text-muted)]">
+                        <span className="text-[#9CDCFE]">ships</span>:{' '}
+                        <span className="text-[#B5CEA8]">true</span>,
+                      </div>
+                      <div className="text-[var(--color-text-muted)]">
+                        {'}'}
+                        <motion.span
+                          aria-hidden
+                          className="inline-block w-[7px] h-[1.05em] ml-0.5 align-[-0.15em] bg-[var(--color-accent)]"
+                          animate={{ opacity: [1, 0, 1] }}
+                          transition={{ duration: 1.1, repeat: Infinity }}
+                        />
+                      </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-3 mt-4">
-                    {[
-                      { val: '3+', label: 'Years' },
-                      { val: '15+', label: 'Projects' },
-                      { val: '8+', label: 'Clients' },
-                    ].map(({ val, label }) => (
-                      <div key={label} className="card-base p-3 text-center shadow-sm">
-                        <div className="font-display font-bold text-lg text-[var(--color-accent)]">{val}</div>
-                        <div className="font-body text-[10px] text-[var(--color-text-muted)] uppercase tracking-wider">{label}</div>
-                      </div>
+                  {/* Stats */}
+                  <div className="grid grid-cols-3 gap-2.5 mt-4">
+                    {STATS.map(({ val, label }, i) => (
+                      <motion.div
+                        key={label}
+                        initial={{ opacity: 0, y: 12 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.35 + i * 0.08, duration: 0.45 }}
+                        className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur-sm px-2 py-3 text-center shadow-sm"
+                      >
+                        <div className="font-display font-bold text-lg sm:text-xl text-[var(--color-accent)]">
+                          {val}
+                        </div>
+                        <div className="font-body text-[10px] text-[var(--color-text-muted)] uppercase tracking-wider">
+                          {label}
+                        </div>
+                      </motion.div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               </div>
-
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[var(--color-accent)]/10 rounded-bl-[80px]" />
-              <div className="absolute bottom-0 left-0 w-16 h-16 bg-[var(--color-accent)]/10 rounded-tr-[60px]" />
             </div>
+
           </motion.div>
 
           {/* Right — Text Content */}
