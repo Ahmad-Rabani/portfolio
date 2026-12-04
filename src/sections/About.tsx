@@ -90,7 +90,7 @@ export const About: React.FC = () => {
             </p>
 
             <p className="body-text mb-8">
-              With over 2 years of hands-on experience, I specialise in building React-based web applications
+              With over 3 years of hands-on experience, I specialise in building React-based web applications
               that are fast, accessible, and a pleasure to use. I work closely with designers and product
               teams to bring ideas to life — on time and with quality.
             </p>
